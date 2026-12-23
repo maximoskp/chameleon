@@ -19,8 +19,8 @@ Functions for:
 
 # import music21 as m21
 import numpy as np
-import GCT_functions as gct
-import CM_Misc_Aux_functions as maf
+from CM_auxiliary import GCT_functions as gct
+from CM_auxiliary import CM_Misc_Aux_functions as maf
 import copy
 import time
 import music21 as m21
@@ -28,8 +28,7 @@ import music21 as m21
 import sys
 import os
 cwd = os.getcwd()
-sys.path.insert(0, cwd + '/CM_logging')
-import harmonisation_printer as prt
+from CM_logging import harmonisation_printer as prt
 
 class Tonality:
     ''' information about tonality '''
@@ -91,7 +90,7 @@ class TrainingPhrase:
         # level is an integer showin the level of the phrase
         self.tonality = tonality_in
         self.type = type_in
-        if type_in is 'tonality':
+        if type_in == 'tonality':
             self.level = 1
         else:
             self.level = level_in

@@ -6,16 +6,15 @@ Created on Tue Oct  2 17:59:35 2018
 @author: maximoskaliakatsos-papakostas
 """
 
-import CM_similarity_functions as smf
+from CM_auxiliary import CM_similarity_functions as smf
 import numpy as np
 import copy
-import CM_Misc_Aux_functions as maf
+from CM_auxiliary import CM_Misc_Aux_functions as maf
 import os
 cwd = os.getcwd()
 import sys
 # use folder of printing functions
-sys.path.insert(0, cwd + '/CM_logging')
-import harmonisation_printer as prt
+from CM_logging import harmonisation_printer as prt
 
 def get_best_relpcp_matching_index(c, m):
     ' c is a relpcp chord '

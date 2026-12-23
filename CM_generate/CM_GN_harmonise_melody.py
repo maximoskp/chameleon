@@ -7,17 +7,16 @@ Created on Tue Oct  2 07:32:52 2018
 """
 
 import pickle
-import CM_GN_MelodyInput_class as mld
-import CM_GN_cadence_functions as cdn
-import CM_GN_cHMM_functions as chmm
-import CM_GN_voice_leading_functions as vlf
-import CM_user_output_functions as uof
+from CM_generate import CM_GN_MelodyInput_class as mld
+from CM_generate import CM_GN_cadence_functions as cdn
+from CM_generate import CM_GN_cHMM_functions as chmm
+from CM_generate import CM_GN_voice_leading_functions as vlf
+from CM_auxiliary import CM_user_output_functions as uof
 import os
 cwd = os.getcwd()
 import sys
 # use folder of printing functions
-sys.path.insert(0, cwd + '/CM_logging')
-import harmonisation_printer as prt
+from CM_logging import harmonisation_printer as prt
 
 def harmonise_melody_with_idiom(melodyFolder, melodyFileName, idiomName, targetFolder='server_harmonised_output/', mode_in='Auto', use_GCT_grouping=False, voice_leading='simple', logging=False):
     '''

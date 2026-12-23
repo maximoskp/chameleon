@@ -10,13 +10,11 @@ import music21 as m21
 import os
 cwd = os.getcwd()
 import sys
-sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_TonalityGrouping_classes as tgc
-import CM_Misc_Aux_functions as maf
+from CM_auxiliary import CM_TonalityGrouping_classes as tgc
+from CM_auxiliary import CM_Misc_Aux_functions as maf
 import copy
 # use folder of printing functions
-sys.path.insert(0, cwd + '/CM_logging')
-import harmonisation_printer as prt
+from CM_logging import harmonisation_printer as prt
 
 class TrainingPiece:
     ''' information for a training piece '''

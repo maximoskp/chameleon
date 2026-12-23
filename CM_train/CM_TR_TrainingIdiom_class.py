@@ -11,15 +11,13 @@ import sys
 import os
 cwd = os.getcwd()
 import glob
-import CM_TR_TrainingPiece_class as tpc
+from CM_train import CM_TR_TrainingPiece_class as tpc
 import numpy as np
 import scipy.stats as scp
 import copy
 # import matplotlib.pyplot as plt
-sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_Misc_Aux_functions as maf
-sys.path.insert(0, cwd + '/CM_logging')
-import harmonisation_printer as prt
+from CM_auxiliary import CM_Misc_Aux_functions as maf
+from CM_logging import harmonisation_printer as prt
 
 class GCT_info:
     ''' information about GCTs and GCTgroups in a mode '''

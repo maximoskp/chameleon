@@ -57,8 +57,8 @@ cwd = os.getcwd()
 import sys
 sys.path.insert(0, cwd + '/CM_train')
 sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_TR_TrainingIdiom_class as tic
-import CM_TonalityGrouping_classes as tgc
+from CM_train import CM_TR_TrainingIdiom_class as tic
+from CM_auxiliary import CM_TonalityGrouping_classes as tgc
 import numpy as np
 import matplotlib.pyplot as plt
 

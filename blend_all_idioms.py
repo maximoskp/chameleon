@@ -10,7 +10,7 @@ import os
 cwd = os.getcwd()
 import sys
 sys.path.insert(0, cwd+'/CM_blending')
-import CM_BlendingSession as bld
+from CM_blending import CM_BlendingSession as bld
 
 mainFolder = cwd + '/trained_idioms/'
 idioms_list = []

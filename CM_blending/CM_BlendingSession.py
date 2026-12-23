@@ -12,12 +12,11 @@ cwd = os.getcwd()
 import numpy as np
 import copy
 import pickle
-import CM_ModeShiftingFunctions as msf
-import CM_Transition_class as trn
-import CM_BlendedIdiomCompiler as bic
+from CM_blending import CM_ModeShiftingFunctions as msf
+from CM_blending import CM_Transition_class as trn
+from CM_blending import CM_BlendedIdiomCompiler as bic
 import sys
-sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_Misc_Aux_functions as maf
+from CM_auxiliary import CM_Misc_Aux_functions as maf
 
 class BlendingSession:
     def __init__(self, id1, id2, md1=0, md2=0, grp1=True, grp2=True, ton_diff=0):

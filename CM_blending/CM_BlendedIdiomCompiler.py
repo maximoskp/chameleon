@@ -11,13 +11,9 @@ cwd = os.getcwd()
 import numpy as np
 import copy
 import sys
-sys.path.insert(0, cwd + '/CM_train')
-import CM_TR_TrainingIdiom_class as tic
-sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_Misc_Aux_functions as maf
-sys.path.insert(0, cwd + '/CM_generate')
-sys.path.insert(0, cwd + '/CM_NN_VL')
-import CM_GN_voice_leading_functions as vlf
+from CM_train import CM_TR_TrainingIdiom_class as tic
+from CM_auxiliary import CM_Misc_Aux_functions as maf
+from CM_generate import CM_GN_voice_leading_functions as vlf
 
 # CADENCES =================================================== CADENCES
 def merge_cadences(idiom_name, mode_name, cads1, cads2):

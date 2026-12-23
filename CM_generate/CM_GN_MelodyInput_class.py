@@ -12,9 +12,9 @@ import music21 as m21
 import sys
 # use folders of generation functions
 sys.path.insert(0, cwd + '/CM_train')
-import CM_TonalityGrouping_classes as tgc
+from CM_auxiliary import CM_TonalityGrouping_classes as tgc
 sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_Misc_Aux_functions as maf
+from CM_auxiliary import CM_Misc_Aux_functions as maf
 import copy
 
 class MelodyInput:

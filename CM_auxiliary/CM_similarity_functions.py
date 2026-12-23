@@ -18,8 +18,7 @@ import os
 cwd = os.getcwd()
 import sys
 # use folder of printing functions
-sys.path.insert(0, cwd + '/CM_logging')
-import harmonisation_printer as prt
+from CM_logging import harmonisation_printer as prt
 
 def get_best_matching_mode(mode_pcp_in, idiom):
     ' receives a mode_pcp_in mode pcp array and an idiom structure '

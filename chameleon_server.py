@@ -10,8 +10,8 @@ import pickle
 sys.path.insert(0, cwd + '/CM_generate')
 sys.path.insert(0, cwd + '/CM_auxiliary')
 sys.path.insert(0, cwd + '/CM_NN_VL')
-import CM_GN_harmonise_melody as hrm
-import CM_user_output_functions as uof
+from CM_generate import CM_GN_harmonise_melody as hrm
+from CM_auxiliary import CM_user_output_functions as uof
 import zipfile
 import shutil
 

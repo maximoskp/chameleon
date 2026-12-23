@@ -11,10 +11,8 @@ cwd = os.getcwd()
 import numpy as np
 import copy
 import sys
-sys.path.insert(0, cwd + '/CM_train')
-import CM_TR_TrainingIdiom_class as tic
-sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_Misc_Aux_functions as maf
+from CM_train import CM_TR_TrainingIdiom_class as tic
+from CM_auxiliary import CM_Misc_Aux_functions as maf
 
 def shift_gct_label(g, d):
     gnp = maf.str2np(g)

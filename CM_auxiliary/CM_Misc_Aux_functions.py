@@ -10,7 +10,6 @@ Created on Wed May 23 15:04:32 2018
 import numpy as np
 
 # auxiliary functions
-
 def str2np(s):
     return np.fromstring(s[1:-1], sep=' ')
 # end str2np

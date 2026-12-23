@@ -8,12 +8,11 @@ Created on Sun Nov 18 00:16:46 2018
 
 import numpy as np
 import copy
-import computeDIC as dic
+from CM_blending import computeDIC as dic
 import os
 cwd = os.getcwd()
 import sys
-sys.path.insert(0, cwd + '/CM_auxiliary')
-import CM_Misc_Aux_functions as maf
+from CM_auxiliary import CM_Misc_Aux_functions as maf
 
 class Transition:
     def __init__(self, c1_np, c2_np):
