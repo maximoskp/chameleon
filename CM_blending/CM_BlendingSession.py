@@ -266,3 +266,32 @@ def blend_all_idioms_from_list( idioms_list ):
         for i2 in idioms_list:
             blend_two_idioms_all_modes( i1, i2 )
 # end blend_all_idioms_from_list
+
+def blend_two_idioms_modes_and_td(
+        idiom1_name,
+        idiom2_name,
+        mode1_idx=0,
+        mode2_idx=0,
+        td=0,
+        saving_folder='specific_blends/'
+    ):
+    idiomFolder = cwd
+    with open(idiomFolder+'/trained_idioms/'+idiom1_name+'.pickle', 'rb') as handle:
+        idiom1 = pickle.load(handle)
+    with open(idiomFolder+'/trained_idioms/'+idiom2_name+'.pickle', 'rb') as handle:
+        idiom2 = pickle.load(handle)
+    # run through all modes of each idiom and blend all combinations in all TDs
+    mode_keys_1 = list( idiom1.modes.keys() )
+    mode_keys_2 = list( idiom2.modes.keys() )
+    assert mode1_idx < len(mode_keys_1), 'mode1_idx OoR'
+    assert mode2_idx < len(mode_keys_2), 'mode2_idx OoR'
+    b = BlendingSession(idiom1,
+                        idiom2,
+                        md1=mode1_idx,
+                        md2=mode2_idx,
+                        ton_diff=td)
+    idiom = b.blended_idiom
+    # save blended idiom
+    with open(saving_folder+idiom.name+'.pickle', 'wb') as handle:
+        pickle.dump(idiom, handle, protocol=pickle.HIGHEST_PROTOCOL)
+# end blend_two_idioms_all_modes

@@ -1,6 +1,8 @@
 from ast import literal_eval
 import numpy as np
 from copy import deepcopy
+import json
+import os
 PITCHES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
 
 def gct_label_to_pitches_dict(label):
@@ -30,8 +32,8 @@ def most_frequent_transitions_per_chord(markov, num_most_freq=3):
     most_freq_dict = {}
     for row in range(markov.shape[0]):
         most_freq_dict[row] = {
-            'index': np.argsort( -markov[row,:][:num_most_freq] ).tolist(),
-            'frequency': (-np.sort( -markov[row,:][:num_most_freq] )).tolist(),
+            'index': (np.argsort( -markov[row,:] )[:num_most_freq]).tolist(),
+            'frequency': (-np.sort( -markov[row,:] )[:num_most_freq]).tolist(),
         }
     return most_freq_dict
 # end most_frequent_transitions_per_chord
@@ -65,3 +67,10 @@ def make_idiom_dict(idiom):
     idiom_dict['modes'] = modes
     return idiom_dict
 # end make_idiom_dict
+
+def make_idiom_JSON(idiom, folder='idiom_JSONs'):
+    idiom_dict = make_idiom_dict(idiom)
+    os.makedirs(folder, exist_ok=True)
+    with open(folder + '/' + idiom.name + '.json', 'w') as f:
+        json.dump(idiom_dict, f)
+# end make_idiom_JSON

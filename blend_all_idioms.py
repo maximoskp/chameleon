@@ -9,7 +9,6 @@ Created on Thu Dec 27 00:13:10 2018
 import os
 cwd = os.getcwd()
 import sys
-sys.path.insert(0, cwd+'/CM_blending')
 from CM_blending import CM_BlendingSession as bld
 
 mainFolder = cwd + '/trained_idioms/'
