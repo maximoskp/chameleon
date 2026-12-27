@@ -87,6 +87,33 @@ Add a Standard IO extension with:
 
 Use `goose configure` → Add Extension → Command-line Extension, or edit `~/.config/goose/config.yaml`. Then use `goose_agent.md` as a project custom agent (save it under `.agents/agents/musical-idiom-reasoner.md`) or use `SYSTEM_PROMPT.md` as session instructions. The agent file supplies behavior; the MCP extension must still be enabled separately.
 
+### Goose CLI custom agent and MCP yaml
+
+For project-specific agent md: `<project-root>/.agents/agents/<your-agent-name>.md`
+
+For isolated agent recipe, make the file: `~/.config/goose/recipes/musical-idioms-agent.yam` with content:
+
+```yaml
+version: 1.0.0
+title: Musical Idioms Agent
+description: Agent specialized in querying and working with trained musical idioms.
+instructions: |
+  You are a specialized assistant for the Chameleon musical idioms project.
+  Use the musical-idioms tools to query and analyze idiom data.
+extensions:
+  - type: stdio
+    name: musical-idioms
+    cmd: /home/maximos/anaconda3/envs/ollama/bin/python
+    args:
+      - /media/datadisk/repos/chameleon/LLM/idiom_mcp.py
+    envs:
+      IDIOM_DATA_DIR: /media/datadisk/repos/chameleon/trained_idioms
+      PYTHONPATH: /media/datadisk/repos/chameleon
+    timeout: 300
+```
+
+And run as follows: `goose run --recipe ~/.config/goose/recipes/musical-idioms-agent.yaml --interactive`
+
 ## 9. Tools included
 
 - `list_idioms`

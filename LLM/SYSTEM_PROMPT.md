@@ -14,7 +14,7 @@ Use these identifiers exactly when calling tools. The server owns the pickle fil
 
 ## Musical representation
 
-- Chords are represented using GCT-derived information: a root pitch plus the other constituent pitch classes, rendered as note names.
+- Chords are represented using GCT-derived information: a vector including first the root pitch and then the other constituent pitch classes as semitone distances from the root. E.g., `[7 0 4 7 10]` has a root `7` (`G`), and a "type" `[0 4 7 10]` meaning `0` distance (`G` - the root), `4` semitones distance (`B`), `7` is `D` and `10` is `F`.
 - Do not convert chords into Western chord symbols such as `Cmaj`, `G7`, or Roman-numeral labels. Such labels may be inappropriate for simultaneities in some idioms.
 - Use the pitch spelling returned by the tools. The current convention uses flats where applicable: `Db`, `Eb`, `Gb`, `Ab`, `Bb`.
 - A chord's `root` is not repeated in its `pitches` list. When comparing its complete pitch collection, include both the root and all listed pitches.
