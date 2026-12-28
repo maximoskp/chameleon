@@ -57,13 +57,13 @@ The smoke test checks that each file exists, unpickles, and exposes the mode/GCT
 ## 6. Run with MCP Inspector
 
 ```bash
-mcp dev idiom_mcp.py
+mcp dev LLM/ChameleonMCP/chameleon_mcp.py
 ```
 
 Or run the stdio server directly:
 
 ```bash
-python idiom_mcp.py
+python chameleon_mcp.py
 ```
 
 Do not add `print()` debugging to stdout in an MCP stdio server. Use logging/stderr instead.
@@ -91,7 +91,7 @@ Use `goose configure` → Add Extension → Command-line Extension, or edit `~/.
 
 For project-specific agent md: `<project-root>/.agents/agents/<your-agent-name>.md`
 
-For isolated agent recipe, make the file: `~/.config/goose/recipes/musical-idioms-agent.yam` with content:
+For isolated agent recipe, make the file: `~/.config/goose/recipes/chameleon-agent.yam` with content:
 
 ```yaml
 version: 1.0.0
@@ -105,14 +105,19 @@ extensions:
     name: musical-idioms
     cmd: /home/maximos/anaconda3/envs/ollama/bin/python
     args:
-      - /media/datadisk/repos/chameleon/LLM/idiom_mcp.py
-    envs:
-      IDIOM_DATA_DIR: /media/datadisk/repos/chameleon/trained_idioms
-      PYTHONPATH: /media/datadisk/repos/chameleon
+      - -m
+      - LLM.ChameleonMCP.chameleon_mcp
+    env_keys:
+      - IDIOM_DATA_DIR
+      - PYTHONPATH
     timeout: 300
 ```
 
-And run as follows: `goose run --recipe ~/.config/goose/recipes/musical-idioms-agent.yaml --interactive`
+Run from the repo home folder:
+
+```bash
+goose run --recipe ~/.config/goose/recipes/chameleon-agent.yaml --interactive
+```
 
 ## 9. Tools included
 

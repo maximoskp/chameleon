@@ -2,8 +2,15 @@
 
 Run from the project directory after copying the pickle files into trained_idioms/.
 """
-from idiom_manager import IdiomManager
-from idiom_operations import list_modes, get_mode_info
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from LLM.ChameleonMCP.idiom_manager import IdiomManager
+from LLM.ChameleonMCP.idiom_operations import list_modes, get_mode_info
 
 
 def main():

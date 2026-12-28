@@ -6,7 +6,7 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
 IDIOM_DATA_DIR = Path(__import__("os").environ.get(
-    "IDIOM_DATA_DIR", str(PROJECT_DIR / "../trained_idioms")
+    "IDIOM_DATA_DIR", str(PROJECT_DIR / "../../trained_idioms")
 )).expanduser().resolve()
 
 IDIOM_REGISTRY = {

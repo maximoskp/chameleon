@@ -10,7 +10,10 @@ from __future__ import annotations
 from typing import Any
 import numpy as np
 
-from utils import PITCHES, gct_label_to_pitches_dict, numeric_mode_to_pitches
+if __package__:
+    from .utils import PITCHES, gct_label_to_pitches_dict, numeric_mode_to_pitches
+else:
+    from LLM.ChameleonMCP.utils import PITCHES, gct_label_to_pitches_dict, numeric_mode_to_pitches
 
 PITCH_TO_PC = {p: i for i, p in enumerate(PITCHES)}
 

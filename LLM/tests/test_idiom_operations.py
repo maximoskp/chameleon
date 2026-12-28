@@ -2,8 +2,8 @@ import unittest
 from types import SimpleNamespace
 import numpy as np
 
-from idiom_manager import IdiomManager
-from idiom_operations import (
+from LLM.ChameleonMCP.idiom_manager import IdiomManager
+from LLM.ChameleonMCP.idiom_operations import (
     list_modes, get_mode_info, get_mode_chords, get_chord_transitions,
     transpose_chord, compare_pitch_sets, compare_chords,
 )

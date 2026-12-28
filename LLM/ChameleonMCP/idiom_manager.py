@@ -7,11 +7,13 @@ from pathlib import Path
 from threading import RLock
 from typing import Any
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
-from idiom_registry import IDIOM_DATA_DIR, IDIOM_REGISTRY, idiom_path
+if __package__:
+    from .idiom_registry import IDIOM_DATA_DIR, IDIOM_REGISTRY, idiom_path
+else:
+    PROJECT_ROOT = Path(__file__).resolve().parent
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from LLM.ChameleonMCP.idiom_registry import IDIOM_DATA_DIR, IDIOM_REGISTRY, idiom_path
 
 
 class IdiomManager:
