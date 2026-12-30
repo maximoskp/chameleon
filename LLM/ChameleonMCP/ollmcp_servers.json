@@ -2,7 +2,10 @@
   "mcpServers": {
     "musical-idioms": {
       "command": "/home/maximos/anaconda3/envs/ollama/bin/python",
-      "args": ["/media/datadisk/repos/chameleon/LLM/ChameleonMCP/chameleon_mcp.py"],
+      "args": [
+        "-m",
+        "LLM.ChameleonMCP.chameleon_mcp"
+      ],
       "env": {
         "IDIOM_DATA_DIR": "/media/datadisk/repos/chameleon/trained_idioms",
         "PYTHONPATH": "/media/datadisk/repos/chameleon"

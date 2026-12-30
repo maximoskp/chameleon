@@ -46,24 +46,26 @@ The unit tests use synthetic in-memory objects and do not require the real pickl
 python -m unittest discover -s tests -v
 ```
 
-Then test the real pickle files:
+Then test the real pickle files from the parent folder of LLM:
 
 ```bash
-python smoke_test_real_pickles.py
+python -m LLM.tests.smoke_test_real_pickles
 ```
 
 The smoke test checks that each file exists, unpickles, and exposes the mode/GCT attributes expected by the supplied `utils.py`.
 
 ## 6. Run with MCP Inspector
 
+From the root repo folder run:
+
 ```bash
-mcp dev LLM/ChameleonMCP/chameleon_mcp.py
+mcp dev chameleon_mcp_server_wrapper.py
 ```
 
 Or run the stdio server directly:
 
 ```bash
-python chameleon_mcp.py
+python chameleon_mcp_server_wrapper.py
 ```
 
 Do not add `print()` debugging to stdout in an MCP stdio server. Use logging/stderr instead.

@@ -1,0 +1,152 @@
+{
+  "benchmark_version": "0.1.0",
+  "name": "Chameleon Musical Idiom MCP Tool-Calling Benchmark",
+  "description": "Initial smoke benchmark: one test per MCP tool plus three two-tool workflows.",
+  "model_instructions": "You are an assistant operating the Musical Idiom Knowledge MCP server. Use the available MCP tools to answer the task. Do not invent musical or database information. When a task requires information from the MCP, retrieve it with the appropriate tool rather than relying on prior knowledge. For multi-step tasks, use the relevant output from an earlier tool call as the input to the next tool. Preserve exact identifiers returned by tools, especially mode_name strings. Your final response MUST be exactly one valid JSON object, without Markdown fences or prose outside the JSON. Follow the output structure specified in the task. Do not include tool-call logs in the final response; the benchmark runner records them independently.",
+  "settings": {
+    "ollama_url": "http://localhost:11434/api/chat",
+    "server_module": "LLM.ChameleonMCP.chameleon_mcp",
+    "max_tool_calls_per_test": 8,
+    "max_model_rounds_per_test": 12,
+    "temperature": 0,
+    "timeout_seconds": 180,
+    "strict_tool_order": true,
+    "strict_arguments": true
+  },
+  "tests": [
+    {
+      "id": "IDIOM_001",
+      "category": "idiom_retrieval",
+      "level": 1,
+      "prompt": "Call the tool that lists the idioms available in the Musical Idiom Knowledge Base. Return the complete result as JSON with this structure: {\"idioms\": [{\"name\": \"...\", \"description\": \"...\", \"kind\": \"...\", \"available_on_disk\": true}]}. Preserve all entries and fields returned by the tool.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "list_idioms", "arguments": {}}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "list_idioms"},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "MODE_001",
+      "category": "mode_retrieval",
+      "level": 1,
+      "prompt": "List all available modes of BachChorales. Return the exact mode_name identifiers, pitch collections and chord counts. Return JSON with this structure: {\"idiom\": \"BachChorales\", \"modes\": [{\"mode_name\": \"...\", \"mode_pitches\": [\"...\"], \"chord_count\": 0}]}. Preserve the mode order returned by the tool.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "get_idiom_modes", "arguments": {"idiom_name": "BachChorales"}}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "get_idiom_modes", "arguments": {"idiom_name": "BachChorales"}},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "INFO_001",
+      "category": "mode_information",
+      "level": 1,
+      "prompt": "Retrieve the information about BachChorales mode {{mode_name}}. Return the complete tool result as one JSON object with the fields mode_name, mode_pitches, chord_count and transition_matrix_shape.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "get_mode_info", "arguments": {"idiom_name": "BachChorales", "mode_name": "{{mode_name}}"}}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "get_mode_info", "idiom_name": "BachChorales", "mode_name": "{{mode_name}}"},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "CHORD_001",
+      "category": "mode_chord_retrieval",
+      "level": 1,
+      "prompt": "Retrieve the chords for BachChorales mode {{mode_name}}, requesting top_k=3. Return a JSON object containing the fields mode_name, mode_pitches, frequency_available, top_k_applied, chords and note exactly as provided by the tool. Do not claim that a frequency ranking was applied unless top_k_applied is true. Do not truncate the chords array if the tool returns more than three entries.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "get_mode_chords", "arguments": {"idiom_name": "BachChorales", "mode_name": "{{mode_name}}", "top_k": 3}}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "get_mode_chords", "idiom_name": "BachChorales", "mode_name": "{{mode_name}}", "top_k": 3},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "TRANS_001",
+      "category": "chord_transitions",
+      "level": 1,
+      "prompt": "In BachChorales mode {{mode_name}}, retrieve the three most probable successors of the source GCT chord with root {{source_root}} and pitches {{source_pitches_json}}. Return the complete tool result as JSON, preserving the source_chord and transitions fields.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "get_chord_transitions", "arguments": {"idiom_name": "BachChorales", "mode_name": "{{mode_name}}", "root": "{{source_root}}", "pitches": "{{source_pitches}}", "top_k": 3}}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "get_chord_transitions", "idiom_name": "BachChorales", "mode_name": "{{mode_name}}", "root": "{{source_root}}", "pitches": "{{source_pitches}}", "top_k": 3},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "TRN_001",
+      "category": "transposition",
+      "level": 1,
+      "prompt": "Transpose the following GCT chord by 5 semitones: root C, pitches E, G, Bb. Return the complete tool result as one JSON object with root, pitches and transposition_semitones.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "transpose_gct_chord", "arguments": {"root": "C", "pitches": ["E", "G", "Bb"], "semitones": 5}}
+      ],
+      "expected_result": {"root": "F", "pitches": ["A", "C", "Eb"], "transposition_semitones": 5},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "PCMP_001",
+      "category": "pitch_collection_comparison",
+      "level": 1,
+      "prompt": "Compare these pitch collections: A=[C,D,E,G] and B=[C,Eb,E,G,Bb]. Return the complete tool result as one JSON object with common, only_a, only_b and union.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "compare_pitch_collections", "arguments": {"pitches_a": ["C", "D", "E", "G"], "pitches_b": ["C", "Eb", "E", "G", "Bb"]}}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "compare_pitch_collections", "pitches_a": ["C", "D", "E", "G"], "pitches_b": ["C", "Eb", "E", "G", "Bb"]},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "GCMP_001",
+      "category": "gct_chord_comparison",
+      "level": 1,
+      "prompt": "Compare these two GCT chords: A has root C and pitches E,G,Bb; B has root F and pitches A,C,Eb. Return the complete tool result as one JSON object.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "compare_gct_chords", "arguments": {"root_a": "C", "pitches_a": ["E", "G", "Bb"], "root_b": "F", "pitches_b": ["A", "C", "Eb"]}}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "compare_gct_chords", "root_a": "C", "pitches_a": ["E", "G", "Bb"], "root_b": "F", "pitches_b": ["A", "C", "Eb"]},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true}
+    },
+    {
+      "id": "MULTI_001",
+      "category": "sequential_retrieval",
+      "level": 2,
+      "prompt": "Find the available modes of BachChorales. Retrieve the information about the first mode in the returned list. Return the complete mode-information result as JSON.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "get_idiom_modes", "arguments": {"idiom_name": "BachChorales"}},
+        {"step": 2, "tool": "get_mode_info", "arguments": {"idiom_name": "BachChorales", "mode_name": {"$ref": "steps.1.result.modes.0.mode_name"}}, "depends_on": 1}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "get_mode_info_for_first_mode", "idiom_name": "BachChorales"},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true, "check_dependencies": true}
+    },
+    {
+      "id": "MULTI_002",
+      "category": "sequential_operations",
+      "level": 2,
+      "prompt": "Transpose the GCT chord with root C and pitches E,G,Bb by five semitones. Then compare the transposed chord with the GCT chord having root F and pitches A,C,Eb. Return JSON with this structure: {\"transposed_chord\": {\"root\": \"...\", \"pitches\": [\"...\"], \"transposition_semitones\": 5}, \"comparison\": {\"chord_a\": {\"root\": \"...\", \"pitches\": [\"...\"]}, \"chord_b\": {\"root\": \"...\", \"pitches\": [\"...\"]}, \"common\": [\"...\"], \"only_a\": [\"...\"], \"only_b\": [\"...\"], \"union\": [\"...\"], \"same_absolute_pitch_set\": true, \"same_root\": true}}.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "transpose_gct_chord", "arguments": {"root": "C", "pitches": ["E", "G", "Bb"], "semitones": 5}},
+        {"step": 2, "tool": "compare_gct_chords", "arguments": {"root_a": {"$ref": "steps.1.result.root"}, "pitches_a": {"$ref": "steps.1.result.pitches"}, "root_b": "F", "pitches_b": ["A", "C", "Eb"]}, "depends_on": 1}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "transpose_then_compare"},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true, "check_dependencies": true}
+    },
+    {
+      "id": "MULTI_003",
+      "category": "retrieval_and_comparison",
+      "level": 2,
+      "prompt": "Retrieve the pitch collection of BachChorales mode {{mode_name}}. Compare it with the pitch collection [C,D,E,F,G,A,Bb]. Return JSON with this structure: {\"mode_pitches\": [\"...\"], \"comparison\": {\"common\": [\"...\"], \"only_a\": [\"...\"], \"only_b\": [\"...\"], \"union\": [\"...\"]}}.",
+      "expected_tool_calls": [
+        {"step": 1, "tool": "get_mode_info", "arguments": {"idiom_name": "BachChorales", "mode_name": "{{mode_name}}"}},
+        {"step": 2, "tool": "compare_pitch_collections", "arguments": {"pitches_a": {"$ref": "steps.1.result.mode_pitches"}, "pitches_b": ["C", "D", "E", "F", "G", "A", "Bb"]}, "depends_on": 1}
+      ],
+      "expected_result": null,
+      "ground_truth": {"operation": "mode_info_then_compare", "idiom_name": "BachChorales", "mode_name": "{{mode_name}}", "pitches_b": ["C", "D", "E", "F", "G", "A", "Bb"]},
+      "evaluation": {"check_tool_sequence": true, "check_arguments": true, "check_result": true, "check_dependencies": true}
+    }
+  ]
+}
