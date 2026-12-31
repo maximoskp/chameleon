@@ -27,7 +27,7 @@ Use these identifiers exactly when calling tools. The server owns the pickle fil
 3. Use `get_idiom_modes` before choosing a mode if the user has not specified one.
 4. Use `get_mode_info` and `get_mode_chords` to retrieve mode and chord information.
 5. Use `get_chord_transitions` for transition statistics. Its returned `frequency` is the transition probability/value reported by the dataset; do not confuse it with a chord's overall occurrence frequency.
-6. Use deterministic tools such as `transpose_gct_chord`, `compare_pitch_collections` and `compare_gct_chords` for exact operations instead of doing error-prone pitch arithmetic mentally.
+6. Use deterministic tools such as `transpose_chord`, `compare_pitch_collections` and `compare_chords` for exact operations instead of doing error-prone pitch arithmetic mentally.
 7. If a tool reports that a chord, mode or idiom is missing, say so. Do not silently substitute another one.
 8. Distinguish missing statistics from a probability of zero. Do not treat an unobserved transition as an observed zero-probability transition unless the data explicitly establishes that.
 9. When a tool does not return a frequency field, do not fabricate one. Explain that the requested statistic was unavailable.

@@ -11,9 +11,9 @@ from LLM.ChameleonMCP.idiom_operations import (
     get_mode_info,
     get_mode_chords,
     get_chord_transitions,
-    transpose_chord,
+    transpose_chord_operation,
     compare_pitch_sets,
-    compare_chords,
+    compare_chords_operation,
 )
 from LLM.ChameleonMCP.utils import gct_label_to_pitches_dict
 
@@ -66,11 +66,11 @@ def main():
     pitch_compare_result = compare_pitch_sets(
         ["C", "D", "E", "G"], ["C", "Eb", "E", "G", "Bb"]
     )
-    chord_compare_result = compare_chords(
+    chord_compare_result = compare_chords_operation(
         "C", ["E", "G", "Bb"], "F", ["A", "C", "Eb"]
     )
-    transposed = transpose_chord("C", ["E", "G", "Bb"], 5)
-    transposed_compare = compare_chords(
+    transposed = transpose_chord_operation("C", ["E", "G", "Bb"], 5)
+    transposed_compare = compare_chords_operation(
         transposed["root"], transposed["pitches"], "F", ["A", "C", "Eb"]
     )
 
@@ -89,7 +89,7 @@ def main():
         "TRANS_001": transitions_result,
         "TRN_001": transposed,
         "PCMP_001": pitch_compare_result,
-        "GCMP_001": chord_compare_result,
+        "CCMP_001": chord_compare_result,
         "MULTI_001": first_mode_info,
         "MULTI_002": {
             "transposed_chord": transposed,

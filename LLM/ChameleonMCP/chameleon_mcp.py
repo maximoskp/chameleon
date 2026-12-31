@@ -14,9 +14,9 @@ from .idiom_operations import (
     list_modes,
     get_mode_chords as get_mode_chords_operation,
     get_chord_transitions as get_chord_transitions_operation,
-    transpose_chord,
+    transpose_chord_operation,
     compare_pitch_sets,
-    compare_chords,
+    compare_chords_operation,
     get_mode_info as mode_info_operation,
 )
 # PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -110,9 +110,9 @@ def get_chord_transitions(idiom_name: str, mode_name: str, root: str,
 
 
 @mcp.tool()
-def transpose_gct_chord(root: str, pitches: list[str], semitones: int) -> str:
+def transpose_chord(root: str, pitches: list[str], semitones: int) -> str:
     """Transpose a root-plus-pitches chord using the project's flat pitch spelling."""
-    return _json(transpose_chord(root, pitches, semitones))
+    return _json(transpose_chord_operation(root, pitches, semitones))
 
 
 @mcp.tool()
@@ -122,10 +122,10 @@ def compare_pitch_collections(pitches_a: list[str], pitches_b: list[str]) -> str
 
 
 @mcp.tool()
-def compare_gct_chords(root_a: str, pitches_a: list[str],
+def compare_chords(root_a: str, pitches_a: list[str],
                        root_b: str, pitches_b: list[str]) -> str:
     """Compare two root-plus-pitches GCT descriptions without Western chord symbols."""
-    return _json(compare_chords(root_a, pitches_a, root_b, pitches_b))
+    return _json(compare_chords_operation(root_a, pitches_a, root_b, pitches_b))
 
 
 if __name__ == "__main__":

@@ -153,7 +153,7 @@
       "id": "CHORD_001",
       "category": "mode_chord_retrieval",
       "level": 1,
-      "prompt": "Retrieve the chords for BachChorales mode [0 2 4 5 7 9 11], requesting top_k=3. Return a JSON object containing the fields mode_name, mode_pitches, frequency_available, top_k_applied, chords and note exactly as provided by the tool. Do not claim that a frequency ranking was applied unless top_k_applied is true. Do not truncate the chords array if the tool returns more than three entries.",
+      "prompt": "Retrieve the chords for BachChorales mode [0 2 4 5 7 9 11], requesting top_k=3. Return a JSON object containing the fields idiom, mode_name, mode_pitches, frequency_available, top_k_applied, chords and note exactly as provided by the tool. Do not claim that a frequency ranking was applied unless top_k_applied is true. Do not truncate the chords array if the tool returns more than three entries.",
       "expected_tool_calls": [
         {
           "step": 1,
@@ -299,7 +299,7 @@
       "expected_tool_calls": [
         {
           "step": 1,
-          "tool": "transpose_gct_chord",
+          "tool": "transpose_chord",
           "arguments": {
             "root": "C",
             "pitches": [
@@ -381,14 +381,14 @@
       }
     },
     {
-      "id": "GCMP_001",
-      "category": "gct_chord_comparison",
+      "id": "CCMP_001",
+      "category": "chord_comparison",
       "level": 1,
-      "prompt": "Compare these two GCT chords: A has root C and pitches E,G,Bb; B has root F and pitches A,C,Eb. Return the complete tool result as one JSON object.",
+      "prompt": "Compare these two chords: A has root C and pitches E,G,Bb; B has root F and pitches A,C,Eb. Return the complete tool result as one JSON object.",
       "expected_tool_calls": [
         {
           "step": 1,
-          "tool": "compare_gct_chords",
+          "tool": "compare_chords",
           "arguments": {
             "root_a": "C",
             "pitches_a": [
@@ -506,11 +506,11 @@
       "id": "MULTI_002",
       "category": "sequential_operations",
       "level": 2,
-      "prompt": "Transpose the GCT chord with root C and pitches E,G,Bb by five semitones. Then compare the transposed chord with the GCT chord having root F and pitches A,C,Eb. Return JSON with this structure: {\"transposed_chord\": {\"root\": \"...\", \"pitches\": [\"...\"], \"transposition_semitones\": 5}, \"comparison\": {\"chord_a\": {\"root\": \"...\", \"pitches\": [\"...\"]}, \"chord_b\": {\"root\": \"...\", \"pitches\": [\"...\"]}, \"common\": [\"...\"], \"only_a\": [\"...\"], \"only_b\": [\"...\"], \"union\": [\"...\"], \"same_absolute_pitch_set\": true, \"same_root\": true}}.",
+      "prompt": "Transpose the chord with root C and pitches E,G,Bb by five semitones. Then compare the transposed chord with the chord having root F and pitches A,C,Eb. Return JSON with this structure: {\"transposed_chord\": {\"root\": \"...\", \"pitches\": [\"...\"], \"transposition_semitones\": 5}, \"comparison\": {\"chord_a\": {\"root\": \"...\", \"pitches\": [\"...\"]}, \"chord_b\": {\"root\": \"...\", \"pitches\": [\"...\"]}, \"common\": [\"...\"], \"only_a\": [\"...\"], \"only_b\": [\"...\"], \"union\": [\"...\"], \"same_absolute_pitch_set\": true, \"same_root\": true}}.",
       "expected_tool_calls": [
         {
           "step": 1,
-          "tool": "transpose_gct_chord",
+          "tool": "transpose_chord",
           "arguments": {
             "root": "C",
             "pitches": [
@@ -523,7 +523,7 @@
         },
         {
           "step": 2,
-          "tool": "compare_gct_chords",
+          "tool": "compare_chords",
           "arguments": {
             "root_a": {
               "$ref": "steps.1.result.root"

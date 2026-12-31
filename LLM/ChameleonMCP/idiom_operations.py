@@ -1,4 +1,4 @@
-"""Musical data access and deterministic pitch/GCT operations.
+"""Musical data access and deterministic pitch operations.
 
 The pickle object model inferred from the supplied utils.py is:
 idiom.name; idiom.modes (mapping); mode.mode; mode.gct_info.gcts_labels;
@@ -195,8 +195,7 @@ def _validate_pitch(pitch: str) -> int:
         raise ValueError(f"Unsupported pitch '{pitch}'. Use one of: {', '.join(PITCHES)}")
     return PITCH_TO_PC[pitch]
 
-
-def transpose_chord(root: str, pitches: list[str], semitones: int) -> dict[str, Any]:
+def transpose_chord_operation(root: str, pitches: list[str], semitones: int) -> dict[str, Any]:
     shift = int(semitones) % 12
     new_root = PITCHES[(_validate_pitch(root) + shift) % 12]
     new_pitches = [PITCHES[(_validate_pitch(p) + shift) % 12] for p in pitches]
@@ -219,7 +218,7 @@ def compare_pitch_sets(pitches_a: list[str], pitches_b: list[str]) -> dict[str, 
     }
 
 
-def compare_chords(root_a: str, pitches_a: list[str], root_b: str,
+def compare_chords_operation(root_a: str, pitches_a: list[str], root_b: str,
                    pitches_b: list[str]) -> dict[str, Any]:
     full_a = [root_a, *pitches_a]
     full_b = [root_b, *pitches_b]

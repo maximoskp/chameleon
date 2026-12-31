@@ -1,0 +1,1039 @@
+{
+  "benchmark_version": "0.1.0",
+  "model": "qwen3:8b",
+  "run_timestamp_utc": "2026-12-31T06:49:59.583684+00:00",
+  "summary": {
+    "tests": 11,
+    "passed": 9,
+    "failed": 2
+  },
+  "results": [
+    {
+      "test_id": "IDIOM_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:41:39.767280+00:00",
+      "duration_seconds": 18.604,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "list_idioms",
+          "arguments": {},
+          "result": [
+            {
+              "name": "BachChorales",
+              "description": "Harmonic/GCT statistics extracted from Bach chorales.",
+              "kind": "tonal_chorale",
+              "available_on_disk": true
+            },
+            {
+              "name": "Fauxbourdon",
+              "description": "Pitch and simultaneity statistics extracted from fauxbourdon.",
+              "kind": "early_polyphony",
+              "available_on_disk": true
+            },
+            {
+              "name": "Organum",
+              "description": "Pitch and simultaneity statistics extracted from organum.",
+              "kind": "early_polyphony",
+              "available_on_disk": true
+            },
+            {
+              "name": "Jazz",
+              "description": "Harmonic/GCT statistics extracted from jazz.",
+              "kind": "jazz",
+              "available_on_disk": true
+            }
+          ],
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\"idioms\": [{\"name\": \"BachChorales\", \"description\": \"Harmonic/GCT statistics extracted from Bach chorales.\", \"kind\": \"tonal_chorale\", \"available_on_disk\": true}, {\"name\": \"Fauxbourdon\", \"description\": \"Pitch and simultaneity statistics extracted from fauxbourdon.\", \"kind\": \"early_polyphony\", \"available_on_disk\": true}, {\"name\": \"Organum\", \"description\": \"Pitch and simultaneity statistics extracted from organum.\", \"kind\": \"early_polyphony\", \"available_on_disk\": true}, {\"name\": \"Jazz\", \"description\": \"Harmonic/GCT statistics extracted from jazz.\", \"kind\": \"jazz\", \"available_on_disk\": true}]}",
+      "model_output_parsed": {
+        "idioms": [
+          {
+            "name": "BachChorales",
+            "description": "Harmonic/GCT statistics extracted from Bach chorales.",
+            "kind": "tonal_chorale",
+            "available_on_disk": true
+          },
+          {
+            "name": "Fauxbourdon",
+            "description": "Pitch and simultaneity statistics extracted from fauxbourdon.",
+            "kind": "early_polyphony",
+            "available_on_disk": true
+          },
+          {
+            "name": "Organum",
+            "description": "Pitch and simultaneity statistics extracted from organum.",
+            "kind": "early_polyphony",
+            "available_on_disk": true
+          },
+          {
+            "name": "Jazz",
+            "description": "Harmonic/GCT statistics extracted from jazz.",
+            "kind": "jazz",
+            "available_on_disk": true
+          }
+        ]
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "MODE_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:42:28.690429+00:00",
+      "duration_seconds": 48.921,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "get_idiom_modes",
+          "arguments": {
+            "idiom_name": "BachChorales"
+          },
+          "result": {
+            "idiom": "BachChorales",
+            "modes": [
+              {
+                "mode_name": "[0 2 4 5 7 9 11]",
+                "mode_pitches": [
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G",
+                  "A",
+                  "B"
+                ],
+                "chord_count": 37
+              },
+              {
+                "mode_name": "[0 2 3 5 7 8 10]",
+                "mode_pitches": [
+                  "C",
+                  "D",
+                  "Eb",
+                  "F",
+                  "G",
+                  "Ab",
+                  "Bb"
+                ],
+                "chord_count": 37
+              }
+            ]
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\"idiom\": \"BachChorales\", \"modes\": [{\"mode_name\": \"[0 2 4 5 7 9 11]\", \"mode_pitches\": [\"C\", \"D\", \"E\", \"F\", \"G\", \"A\", \"B\"], \"chord_count\": 37}, {\"mode_name\": \"[0 2 3 5 7 8 10]\", \"mode_pitches\": [\"C\", \"D\", \"Eb\", \"F\", \"G\", \"Ab\", \"Bb\"], \"chord_count\": 37}]}",
+      "model_output_parsed": {
+        "idiom": "BachChorales",
+        "modes": [
+          {
+            "mode_name": "[0 2 4 5 7 9 11]",
+            "mode_pitches": [
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "A",
+              "B"
+            ],
+            "chord_count": 37
+          },
+          {
+            "mode_name": "[0 2 3 5 7 8 10]",
+            "mode_pitches": [
+              "C",
+              "D",
+              "Eb",
+              "F",
+              "G",
+              "Ab",
+              "Bb"
+            ],
+            "chord_count": 37
+          }
+        ]
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "INFO_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:43:22.883374+00:00",
+      "duration_seconds": 54.191,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "get_mode_info",
+          "arguments": {
+            "idiom_name": "BachChorales",
+            "mode_name": "[0 2 4 5 7 9 11]"
+          },
+          "result": {
+            "mode_name": "[0 2 4 5 7 9 11]",
+            "mode_pitches": [
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "A",
+              "B"
+            ],
+            "chord_count": 37,
+            "transition_matrix_shape": [
+              37,
+              37
+            ]
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\n  \"mode_name\": \"[0 2 4 5 7 9 11]\",\n  \"mode_pitches\": [\n    \"C\",\n    \"D\",\n    \"E\",\n    \"F\",\n    \"G\",\n    \"A\",\n    \"B\"\n  ],\n  \"chord_count\": 37,\n  \"transition_matrix_shape\": [\n    37,\n    37\n  ]\n}",
+      "model_output_parsed": {
+        "mode_name": "[0 2 4 5 7 9 11]",
+        "mode_pitches": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "A",
+          "B"
+        ],
+        "chord_count": 37,
+        "transition_matrix_shape": [
+          37,
+          37
+        ]
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "CHORD_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:44:49.298273+00:00",
+      "duration_seconds": 86.412,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "get_mode_chords",
+          "arguments": {
+            "top_k": 3,
+            "idiom_name": "BachChorales",
+            "mode_name": "[0 2 4 5 7 9 11]"
+          },
+          "result": {
+            "idiom": "BachChorales",
+            "mode_name": "[0 2 4 5 7 9 11]",
+            "mode_pitches": [
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "A",
+              "B"
+            ],
+            "frequency_available": true,
+            "top_k_applied": true,
+            "chords": [
+              {
+                "root": "C",
+                "pitches": [
+                  "E",
+                  "G"
+                ],
+                "gct_label": "[0 0 4 7]",
+                "index": 0,
+                "frequency": 0.32221379833206976
+              },
+              {
+                "root": "G",
+                "pitches": [
+                  "B",
+                  "D"
+                ],
+                "gct_label": "[7 0 4 7]",
+                "index": 2,
+                "frequency": 0.1865049279757392
+              },
+              {
+                "root": "F",
+                "pitches": [
+                  "A",
+                  "C"
+                ],
+                "gct_label": "[5 0 4 7]",
+                "index": 1,
+                "frequency": 0.1106899166034875
+              }
+            ],
+            "note": null
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\n  \"idiom\": \"BachChorales\",\n  \"mode_name\": \"[0 2 4 5 7 9 11]\",\n  \"mode_pitches\": [\n    \"C\",\n    \"D\",\n    \"E\",\n    \"F\",\n    \"G\",\n    \"A\",\n    \"B\"\n  ],\n  \"frequency_available\": true,\n  \"top_k_applied\": true,\n  \"chords\": [\n    {\n      \"root\": \"C\",\n      \"pitches\": [\n        \"E\",\n        \"G\"\n      ],\n      \"gct_label\": \"[0 0 4 7]\",\n      \"index\": 0,\n      \"frequency\": 0.32221379833206976\n    },\n    {\n      \"root\": \"G\",\n      \"pitches\": [\n        \"B\",\n        \"D\"\n      ],\n      \"gct_label\": \"[7 0 4 7]\",\n      \"index\": 2,\n      \"frequency\": 0.1865049279757392\n    },\n    {\n      \"root\": \"F\",\n      \"pitches\": [\n        \"A\",\n        \"C\"\n      ],\n      \"gct_label\": \"[5 0 4 7]\",\n      \"index\": 1,\n      \"frequency\": 0.1106899166034875\n    }\n  ],\n  \"note\": null\n}",
+      "model_output_parsed": {
+        "idiom": "BachChorales",
+        "mode_name": "[0 2 4 5 7 9 11]",
+        "mode_pitches": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "A",
+          "B"
+        ],
+        "frequency_available": true,
+        "top_k_applied": true,
+        "chords": [
+          {
+            "root": "C",
+            "pitches": [
+              "E",
+              "G"
+            ],
+            "gct_label": "[0 0 4 7]",
+            "index": 0,
+            "frequency": 0.32221379833206976
+          },
+          {
+            "root": "G",
+            "pitches": [
+              "B",
+              "D"
+            ],
+            "gct_label": "[7 0 4 7]",
+            "index": 2,
+            "frequency": 0.1865049279757392
+          },
+          {
+            "root": "F",
+            "pitches": [
+              "A",
+              "C"
+            ],
+            "gct_label": "[5 0 4 7]",
+            "index": 1,
+            "frequency": 0.1106899166034875
+          }
+        ],
+        "note": null
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "TRANS_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:45:21.870668+00:00",
+      "duration_seconds": 32.57,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "get_chord_transitions",
+          "arguments": {
+            "idiom_name": "BachChorales",
+            "mode_name": "[0 2 4 5 7 9 11]",
+            "root": "C",
+            "pitches": [
+              "E",
+              "G"
+            ],
+            "top_k": 3
+          },
+          "result": {
+            "idiom": "BachChorales",
+            "mode_name": "[0 2 4 5 7 9 11]",
+            "source_chord": {
+              "root": "C",
+              "pitches": [
+                "E",
+                "G"
+              ],
+              "gct_label": "[0 0 4 7]",
+              "index": 0
+            },
+            "transitions": [
+              {
+                "root": "G",
+                "pitches": [
+                  "B",
+                  "D"
+                ],
+                "gct_label": "[7 0 4 7]",
+                "frequency": 0.27217125382262997,
+                "index": 2
+              },
+              {
+                "root": "C",
+                "pitches": [
+                  "E",
+                  "G"
+                ],
+                "gct_label": "[0 0 4 7]",
+                "frequency": 0.19571865443425077,
+                "index": 0
+              },
+              {
+                "root": "F",
+                "pitches": [
+                  "A",
+                  "C"
+                ],
+                "gct_label": "[5 0 4 7]",
+                "frequency": 0.19571865443425077,
+                "index": 1
+              }
+            ]
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\n  \"idiom\": \"BachChorales\",\n  \"mode_name\": \"[0 2 4 5 7 9 11]\",\n  \"source_chord\": {\n    \"root\": \"C\",\n    \"pitches\": [\n      \"E\",\n      \"G\"\n    ],\n    \"gct_label\": \"[0 0 4 7]\",\n    \"index\": 0\n  },\n  \"transitions\": [\n    {\n      \"root\": \"G\",\n      \"pitches\": [\n        \"B\",\n        \"D\"\n      ],\n      \"gct_label\": \"[7 0 4 7]\",\n      \"frequency\": 0.27217125382262997,\n      \"index\": 2\n    },\n    {\n      \"root\": \"C\",\n      \"pitches\": [\n        \"E\",\n        \"G\"\n      ],\n      \"gct_label\": \"[0 0 4 7]\",\n      \"frequency\": 0.19571865443425077,\n      \"index\": 0\n    },\n    {\n      \"root\": \"F\",\n      \"pitches\": [\n        \"A\",\n        \"C\"\n      ],\n      \"gct_label\": \"[5 0 4 7]\",\n      \"frequency\": 0.19571865443425077,\n      \"index\": 1\n    }\n  ]\n}",
+      "model_output_parsed": {
+        "idiom": "BachChorales",
+        "mode_name": "[0 2 4 5 7 9 11]",
+        "source_chord": {
+          "root": "C",
+          "pitches": [
+            "E",
+            "G"
+          ],
+          "gct_label": "[0 0 4 7]",
+          "index": 0
+        },
+        "transitions": [
+          {
+            "root": "G",
+            "pitches": [
+              "B",
+              "D"
+            ],
+            "gct_label": "[7 0 4 7]",
+            "frequency": 0.27217125382262997,
+            "index": 2
+          },
+          {
+            "root": "C",
+            "pitches": [
+              "E",
+              "G"
+            ],
+            "gct_label": "[0 0 4 7]",
+            "frequency": 0.19571865443425077,
+            "index": 0
+          },
+          {
+            "root": "F",
+            "pitches": [
+              "A",
+              "C"
+            ],
+            "gct_label": "[5 0 4 7]",
+            "frequency": 0.19571865443425077,
+            "index": 1
+          }
+        ]
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "TRN_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:46:11.007631+00:00",
+      "duration_seconds": 49.135,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "transpose_chord",
+          "arguments": {
+            "root": "C",
+            "pitches": [
+              "E",
+              "G",
+              "Bb"
+            ],
+            "semitones": 5
+          },
+          "result": {
+            "root": "F",
+            "pitches": [
+              "A",
+              "C",
+              "Eb"
+            ],
+            "transposition_semitones": 5
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\"root\":\"F\",\"pitches\":[\"A\",\"C\",\"Eb\"],\"transposition_semitones\":5}",
+      "model_output_parsed": {
+        "root": "F",
+        "pitches": [
+          "A",
+          "C",
+          "Eb"
+        ],
+        "transposition_semitones": 5
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "PCMP_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:46:32.849275+00:00",
+      "duration_seconds": 21.839,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "compare_pitch_collections",
+          "arguments": {
+            "pitches_a": [
+              "C",
+              "D",
+              "E",
+              "G"
+            ],
+            "pitches_b": [
+              "C",
+              "Eb",
+              "E",
+              "G",
+              "Bb"
+            ]
+          },
+          "result": {
+            "common": [
+              "C",
+              "E",
+              "G"
+            ],
+            "only_a": [
+              "D"
+            ],
+            "only_b": [
+              "Eb",
+              "Bb"
+            ],
+            "union": [
+              "C",
+              "D",
+              "Eb",
+              "E",
+              "G",
+              "Bb"
+            ]
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\n  \"common\": [\n    \"C\",\n    \"E\",\n    \"G\"\n  ],\n  \"only_a\": [\n    \"D\"\n  ],\n  \"only_b\": [\n    \"Eb\",\n    \"Bb\"\n  ],\n  \"union\": [\n    \"C\",\n    \"D\",\n    \"Eb\",\n    \"E\",\n    \"G\",\n    \"Bb\"\n  ]\n}",
+      "model_output_parsed": {
+        "common": [
+          "C",
+          "E",
+          "G"
+        ],
+        "only_a": [
+          "D"
+        ],
+        "only_b": [
+          "Eb",
+          "Bb"
+        ],
+        "union": [
+          "C",
+          "D",
+          "Eb",
+          "E",
+          "G",
+          "Bb"
+        ]
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "CCMP_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:46:58.031012+00:00",
+      "duration_seconds": 25.179,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "compare_chords",
+          "arguments": {
+            "root_a": "C",
+            "pitches_a": [
+              "E",
+              "G",
+              "Bb"
+            ],
+            "root_b": "F",
+            "pitches_b": [
+              "A",
+              "C",
+              "Eb"
+            ]
+          },
+          "result": {
+            "chord_a": {
+              "root": "C",
+              "pitches": [
+                "E",
+                "G",
+                "Bb"
+              ]
+            },
+            "chord_b": {
+              "root": "F",
+              "pitches": [
+                "A",
+                "C",
+                "Eb"
+              ]
+            },
+            "common": [
+              "C"
+            ],
+            "only_a": [
+              "E",
+              "G",
+              "Bb"
+            ],
+            "only_b": [
+              "Eb",
+              "F",
+              "A"
+            ],
+            "union": [
+              "C",
+              "Eb",
+              "E",
+              "F",
+              "G",
+              "A",
+              "Bb"
+            ],
+            "same_absolute_pitch_set": false,
+            "same_root": false
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\n  \"chord_a\": {\n    \"root\": \"C\",\n    \"pitches\": [\n      \"E\",\n      \"G\",\n      \"Bb\"\n    ]\n  },\n  \"chord_b\": {\n    \"root\": \"F\",\n    \"pitches\": [\n      \"A\",\n      \"C\",\n      \"Eb\"\n    ]\n  },\n  \"common\": [\n    \"C\"\n  ],\n  \"only_a\": [\n    \"E\",\n    \"G\",\n    \"Bb\"\n  ],\n  \"only_b\": [\n    \"Eb\",\n    \"F\",\n    \"A\"\n  ],\n  \"union\": [\n    \"C\",\n    \"Eb\",\n    \"E\",\n    \"F\",\n    \"G\",\n    \"A\",\n    \"Bb\"\n  ],\n  \"same_absolute_pitch_set\": false,\n  \"same_root\": false\n}",
+      "model_output_parsed": {
+        "chord_a": {
+          "root": "C",
+          "pitches": [
+            "E",
+            "G",
+            "Bb"
+          ]
+        },
+        "chord_b": {
+          "root": "F",
+          "pitches": [
+            "A",
+            "C",
+            "Eb"
+          ]
+        },
+        "common": [
+          "C"
+        ],
+        "only_a": [
+          "E",
+          "G",
+          "Bb"
+        ],
+        "only_b": [
+          "Eb",
+          "F",
+          "A"
+        ],
+        "union": [
+          "C",
+          "Eb",
+          "E",
+          "F",
+          "G",
+          "A",
+          "Bb"
+        ],
+        "same_absolute_pitch_set": false,
+        "same_root": false
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "MULTI_001",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:47:27.803521+00:00",
+      "duration_seconds": 29.77,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "get_idiom_modes",
+          "arguments": {
+            "idiom_name": "BachChorales"
+          },
+          "result": {
+            "idiom": "BachChorales",
+            "modes": [
+              {
+                "mode_name": "[0 2 4 5 7 9 11]",
+                "mode_pitches": [
+                  "C",
+                  "D",
+                  "E",
+                  "F",
+                  "G",
+                  "A",
+                  "B"
+                ],
+                "chord_count": 37
+              },
+              {
+                "mode_name": "[0 2 3 5 7 8 10]",
+                "mode_pitches": [
+                  "C",
+                  "D",
+                  "Eb",
+                  "F",
+                  "G",
+                  "Ab",
+                  "Bb"
+                ],
+                "chord_count": 37
+              }
+            ]
+          },
+          "success": true,
+          "is_error": false
+        },
+        {
+          "step": 2,
+          "tool": "get_mode_info",
+          "arguments": {
+            "idiom_name": "BachChorales",
+            "mode_name": "[0 2 4 5 7 9 11]"
+          },
+          "result": {
+            "mode_name": "[0 2 4 5 7 9 11]",
+            "mode_pitches": [
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "A",
+              "B"
+            ],
+            "chord_count": 37,
+            "transition_matrix_shape": [
+              37,
+              37
+            ]
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\n  \"mode_name\": \"[0 2 4 5 7 9 11]\",\n  \"mode_pitches\": [\n    \"C\",\n    \"D\",\n    \"E\",\n    \"F\",\n    \"G\",\n    \"A\",\n    \"B\"\n  ],\n  \"chord_count\": 37,\n  \"transition_matrix_shape\": [\n    37,\n    37\n  ]\n}",
+      "model_output_parsed": {
+        "mode_name": "[0 2 4 5 7 9 11]",
+        "mode_pitches": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "A",
+          "B"
+        ],
+        "chord_count": 37,
+        "transition_matrix_shape": [
+          37,
+          37
+        ]
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": true,
+        "tool_call_count_correct": true,
+        "final_result_correct": true,
+        "output_is_bare_json_object": true,
+        "task_passed": true
+      },
+      "error": null
+    },
+    {
+      "test_id": "MULTI_002",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:48:16.373817+00:00",
+      "duration_seconds": 48.568,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "transpose_chord",
+          "arguments": {
+            "root": "C",
+            "pitches": [
+              "E",
+              "G",
+              "Bb"
+            ],
+            "semitones": 5
+          },
+          "result": {
+            "root": "F",
+            "pitches": [
+              "A",
+              "C",
+              "Eb"
+            ],
+            "transposition_semitones": 5
+          },
+          "success": true,
+          "is_error": false
+        },
+        {
+          "step": 2,
+          "tool": "compare_chords",
+          "arguments": {
+            "pitches_a": [
+              "A",
+              "C",
+              "Eb"
+            ],
+            "root_b": "F",
+            "pitches_b": [
+              "A",
+              "C",
+              "Eb"
+            ],
+            "root_a": "G"
+          },
+          "result": {
+            "chord_a": {
+              "root": "G",
+              "pitches": [
+                "A",
+                "C",
+                "Eb"
+              ]
+            },
+            "chord_b": {
+              "root": "F",
+              "pitches": [
+                "A",
+                "C",
+                "Eb"
+              ]
+            },
+            "common": [
+              "C",
+              "Eb",
+              "A"
+            ],
+            "only_a": [
+              "G"
+            ],
+            "only_b": [
+              "F"
+            ],
+            "union": [
+              "C",
+              "Eb",
+              "F",
+              "G",
+              "A"
+            ],
+            "same_absolute_pitch_set": false,
+            "same_root": false
+          },
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\"transposed_chord\": {\"root\": \"F\", \"pitches\": [\"A\", \"C\", \"Eb\"], \"transposition_semitones\": 5}, \"comparison\": {\"chord_a\": {\"root\": \"F\", \"pitches\": [\"A\", \"C\", \"Eb\"]}, \"chord_b\": {\"root\": \"F\", \"pitches\": [\"A\", \"C\", \"Eb\"]}, \"common\": [\"A\", \"C\", \"Eb\"], \"only_a\": [], \"only_b\": [], \"union\": [\"A\", \"C\", \"Eb\"], \"same_absolute_pitch_set\": true, \"same_root\": true}}",
+      "model_output_parsed": {
+        "transposed_chord": {
+          "root": "F",
+          "pitches": [
+            "A",
+            "C",
+            "Eb"
+          ],
+          "transposition_semitones": 5
+        },
+        "comparison": {
+          "chord_a": {
+            "root": "F",
+            "pitches": [
+              "A",
+              "C",
+              "Eb"
+            ]
+          },
+          "chord_b": {
+            "root": "F",
+            "pitches": [
+              "A",
+              "C",
+              "Eb"
+            ]
+          },
+          "common": [
+            "A",
+            "C",
+            "Eb"
+          ],
+          "only_a": [],
+          "only_b": [],
+          "union": [
+            "A",
+            "C",
+            "Eb"
+          ],
+          "same_absolute_pitch_set": true,
+          "same_root": true
+        }
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": false,
+        "tool_call_count_correct": true,
+        "final_result_correct": false,
+        "output_is_bare_json_object": true,
+        "task_passed": false
+      },
+      "error": null
+    },
+    {
+      "test_id": "MULTI_003",
+      "model": "qwen3:8b",
+      "timestamp_utc": "2026-12-31T06:49:59.349193+00:00",
+      "duration_seconds": 102.973,
+      "actual_tool_calls": [
+        {
+          "step": 1,
+          "tool": "get_mode_info",
+          "arguments": {
+            "idiom": "BachChorales",
+            "mode": "[0 2 4 5 7 9 11]"
+          },
+          "result": "Error executing tool get_mode_info: 2 validation errors for get_mode_infoArguments\nidiom_name\n  Field required [type=missing, input_value={'idiom': 'BachChorales',...de': '[0 2 4 5 7 9 11]'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nmode_name\n  Field required [type=missing, input_value={'idiom': 'BachChorales',...de': '[0 2 4 5 7 9 11]'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+          "success": true,
+          "is_error": false
+        },
+        {
+          "step": 2,
+          "tool": "compare_pitch_collections",
+          "arguments": {
+            "collection1": "[C D E F G A B]",
+            "collection2": "[C D E F G A Bb]"
+          },
+          "result": "Error executing tool compare_pitch_collections: 2 validation errors for compare_pitch_collectionsArguments\npitches_a\n  Field required [type=missing, input_value={'collection1': '[C D E F...n2': '[C D E F G A Bb]'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\npitches_b\n  Field required [type=missing, input_value={'collection1': '[C D E F...n2': '[C D E F G A Bb]'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing",
+          "success": true,
+          "is_error": false
+        }
+      ],
+      "model_output_raw": "{\n  \"name\": \"get_mode_info\",\n  \"arguments\": {\n    \"idiom_name\": \"BachChorales\",\n    \"mode_name\": \"[0 2 4 5 7 9 11]\"\n  }\n}",
+      "model_output_parsed": {
+        "name": "get_mode_info",
+        "arguments": {
+          "idiom_name": "BachChorales",
+          "mode_name": "[0 2 4 5 7 9 11]"
+        }
+      },
+      "evaluation": {
+        "tool_sequence_correct": true,
+        "tool_arguments_correct": false,
+        "tool_call_count_correct": true,
+        "final_result_correct": false,
+        "output_is_bare_json_object": true,
+        "task_passed": false
+      },
+      "error": null
+    }
+  ]
+}

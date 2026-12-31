@@ -128,9 +128,9 @@ goose run --recipe ~/.config/goose/recipes/chameleon-agent.yaml --interactive
 - `get_mode_info`
 - `get_mode_chords`
 - `get_chord_transitions`
-- `transpose_gct_chord`
+- `transpose_chord`
 - `compare_pitch_collections`
-- `compare_gct_chords`
+- `compare_chords`
 
 ## 10. Notes about the supplied utils.py
 

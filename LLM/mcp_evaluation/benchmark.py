@@ -58,11 +58,11 @@ def parse_model_json(content: str):
 def resolve_reference(value: Any, step_results: dict[int, Any]):
     if isinstance(value, dict) and set(value) == {"$ref"}:
         parts = value["$ref"].split(".")
-        if len(parts) < 3 or parts[0] != "steps":
+        if len(parts) < 3 or parts[0] != "steps" or parts[2] != "result":
             raise ValueError(f"Unsupported reference: {value['$ref']}")
         step_no = int(parts[1])
         current = step_results[step_no]
-        for part in parts[2:]:
+        for part in parts[3:]:
             current = current[int(part)] if isinstance(current, list) else current[part]
         return current
     if isinstance(value, dict):
