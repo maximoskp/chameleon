@@ -173,6 +173,7 @@ async def run_one_test(session, test, settings, model, model_instructions):
         )
         messages.append(assistant_message)
         tool_calls = assistant_message.get("tool_calls") or []
+        # print('assistant_message: ', assistant_message)
         if not tool_calls:
             raw_output = assistant_message.get("content", "") or ""
             break
