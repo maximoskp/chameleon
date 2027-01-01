@@ -130,6 +130,7 @@ def ollama_chat(url, model, messages, tools, temperature, timeout):
             "model": model,
             "messages": messages,
             "tools": tools,
+            "think": True,
             "stream": False,
             "options": {"temperature": temperature},
         },
@@ -173,9 +174,20 @@ async def run_one_test(session, test, settings, model, model_instructions):
         )
         messages.append(assistant_message)
         tool_calls = assistant_message.get("tool_calls") or []
-        # print('assistant_message: ', assistant_message)
         if not tool_calls:
             raw_output = assistant_message.get("content", "") or ""
+            if not raw_output and assistant_message.get("thinking"):
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        "Your previous turn did not include a final answer in its content. "
+                        "Now provide the required final response in content, following the "
+                        "requested format. Do not call tools unless more information is needed."
+                    ),
+                })
+                continue
+            if not raw_output:
+                error = "Model returned neither a final answer nor a tool call"
             break
 
         for requested in tool_calls:

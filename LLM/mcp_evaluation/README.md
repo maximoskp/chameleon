@@ -44,7 +44,7 @@ The MCP server is launched by the runner as a subprocess using:
 python -m LLM.ChameleonMCP.chameleon_mcp
 ```
 
-The runner uses the official MCP Python client and Ollama's `/api/chat` endpoint. It starts a fresh model conversation for each test. A single MCP subprocess/session is reused during a benchmark run.
+The runner uses the official MCP Python client and Ollama's `/api/chat` endpoint. It starts a fresh model conversation for each test. A single MCP subprocess/session is reused during a benchmark run. It sends `think: true` so supported thinking models can reason separately from their final answer. If Ollama returns a thinking-only turn, the runner requests a final answer in a follow-up turn; it never treats the `thinking` field as the answer.
 
 ## Dependencies
 

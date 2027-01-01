@@ -30,7 +30,7 @@
         "idioms": [
           {
             "name": "BachChorales",
-            "description": "Harmonic/GCT statistics extracted from Bach chorales.",
+            "description": "Harmonic statistics extracted from Bach chorales.",
             "kind": "tonal_chorale",
             "available_on_disk": true
           },
@@ -48,7 +48,7 @@
           },
           {
             "name": "Jazz",
-            "description": "Harmonic/GCT statistics extracted from jazz.",
+            "description": "Harmonic statistics extracted from jazz.",
             "kind": "jazz",
             "available_on_disk": true
           }
@@ -223,7 +223,7 @@
       "id": "TRANS_001",
       "category": "chord_transitions",
       "level": 1,
-      "prompt": "In BachChorales mode [0 2 4 5 7 9 11], retrieve the three most probable successors of the source GCT chord with root C and pitches [\"E\", \"G\"]. Return the complete tool result as JSON, preserving the source_chord and transitions fields.",
+      "prompt": "In BachChorales mode [0 2 4 5 7 9 11], retrieve the three most probable successors of the source chord with root C and pitches [\"E\", \"G\"]. Return the complete tool result as JSON, preserving the source_chord and transitions fields.",
       "expected_tool_calls": [
         {
           "step": 1,
@@ -295,7 +295,7 @@
       "id": "TRN_001",
       "category": "transposition",
       "level": 1,
-      "prompt": "Transpose the following GCT chord by 5 semitones: root C, pitches E, G, Bb. Return the complete tool result as one JSON object with root, pitches and transposition_semitones.",
+      "prompt": "Transpose the following chord by 5 semitones: root C, pitches E, G, Bb. Return the complete tool result as one JSON object with root, pitches and transposition_semitones.",
       "expected_tool_calls": [
         {
           "step": 1,

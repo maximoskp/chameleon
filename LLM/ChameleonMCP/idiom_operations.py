@@ -21,6 +21,18 @@ from .utils import (
 #     from LLM.ChameleonMCP.utils import PITCHES, gct_label_to_pitches_dict, numeric_mode_to_pitches
 
 PITCH_TO_PC = {p: i for i, p in enumerate(PITCHES)}
+# add sharp pitches
+PITCH_TO_PC['C#'] = 1
+PITCH_TO_PC['D#'] = 3
+PITCH_TO_PC['F#'] = 6
+PITCH_TO_PC['G#'] = 8
+PITCH_TO_PC['A#'] = 10
+# add pitch spelling variants
+PITCH_TO_PC['E#'] = 5
+PITCH_TO_PC['B#'] = 0
+PITCH_TO_PC['Fb'] = 4
+PITCH_TO_PC['Cb'] = 11
+## TODO: add double flats/sharps
 
 
 def _get_attr(obj: Any, names: tuple[str, ...], default=None):

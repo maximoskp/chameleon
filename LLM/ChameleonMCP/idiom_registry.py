@@ -11,7 +11,7 @@ IDIOM_DATA_DIR = Path(__import__("os").environ.get(
 
 IDIOM_REGISTRY = {
     "BachChorales": {
-        "description": "Harmonic/GCT statistics extracted from Bach chorales.",
+        "description": "Harmonic statistics extracted from Bach chorales.",
         "filename": "BachChorales.pickle",
         "kind": "tonal_chorale",
     },
@@ -26,7 +26,7 @@ IDIOM_REGISTRY = {
         "kind": "early_polyphony",
     },
     "Jazz": {
-        "description": "Harmonic/GCT statistics extracted from jazz.",
+        "description": "Harmonic statistics extracted from jazz.",
         "filename": "Jazz.pickle",
         "kind": "jazz",
     },

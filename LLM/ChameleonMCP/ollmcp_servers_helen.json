@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "musical-idioms": {
+      "command": "/home/maximos/.conda/envs/agents/bin/python",
+      "args": [
+        "-m",
+        "LLM.ChameleonMCP.chameleon_mcp"
+      ],
+      "env": {
+        "IDIOM_DATA_DIR": "/mnt/ssd2/maximos/repos/chameleon/trained_idioms",
+        "PYTHONPATH": "/mnt/ssd2/maximos/repos/chameleon"
+      },
+      "disabled": false
+    }
+  }
+}
